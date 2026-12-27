@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glyph-animator"
+version = "1.0.0"
+description = "Transform any image or video into a 3D luminous glyph/ASCII animation with GPU shaders, Depth AI, and a local web studio."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Juvenal SINENG KENGNI (SKJUV)", email = "sinengjuvenal@gmail.com" },
+]
+keywords = ["cli", "video", "ascii", "glyph", "moderngl", "ffmpeg", "creative-coding"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "numpy>=1.24",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+gpu = ["moderngl>=5.8"]
+ai = ["onnxruntime>=1.16"]
+full = ["moderngl>=5.8", "onnxruntime>=1.16"]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://github.com/SKJUV/glyph-animator"
+Repository = "https://github.com/SKJUV/glyph-animator"
+
+[project.scripts]
+glyph-animator = "glyph_animate:main"
+glyph-animator-web = "web_app:main"
+
+[tool.setuptools]
+py-modules = ["glyph_animate", "web_app", "gpu_renderer", "auto_director", "depth_ai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
